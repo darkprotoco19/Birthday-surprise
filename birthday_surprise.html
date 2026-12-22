@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Magic ✨</title>
+<style>
+:root{--pink:#ff77a8;--purple:#8c63ff;--ink:#25183e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:white;background:#100b25;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#633c91 0,#28164d 38%,#100b25 76%)}
+.stars,.stars:before,.stars:after{position:absolute;inset:0;content:"";background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 80% 70%,#ffd9ee,transparent),radial-gradient(1px 1px at 40% 80%,#fff,transparent);background-size:220px 190px;animation:twinkle 5s infinite alternate;opacity:.7}
+.stars:before{transform:translate(70px,40px);opacity:.5}.stars:after{transform:translate(-50px,80px);opacity:.4}
+@keyframes twinkle{to{opacity:.25;transform:scale(1.04)}}
+.hero-inner{position:relative;z-index:2;max-width:760px}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;font:600 11px Arial;color:#ffd5e6}
+h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.98;margin:20px 0;background:linear-gradient(120deg,#fff,#ffb6d0,#d8c3ff);color:transparent;background-clip:text;text-shadow:0 12px 50px #ff77a844}
+.sub{font:16px/1.7 Arial;color:#eadff7;max-width:530px;margin:0 auto 28px}
+.primary{border:0;border-radius:50px;padding:15px 27px;background:linear-gradient(110deg,#ff6fa7,#9a6cff);color:white;font:bold 14px Arial;box-shadow:0 10px 35px #d45bba55;transition:.25s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px #d45bba88}
+.gift{font-size:clamp(75px,15vw,125px);display:block;filter:drop-shadow(0 12px 25px #ff73b977);animation:bob 2.3s ease-in-out infinite;margin:20px}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.hint{font:12px Arial;color:#d7c4eb;margin-top:15px}
+section{padding:85px 20px;text-align:center;position:relative}
+.section-title{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 14px;color:#ffe1ed}
+.section-sub{font:14px/1.7 Arial;color:#c9bbdc;max-width:570px;margin:0 auto 35px}
+.message-card{max-width:720px;margin:auto;padding:clamp(25px,6vw,48px);border:1px solid #ffffff25;border-radius:26px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 20px 80px #0004;backdrop-filter:blur(12px)}
+.message-card p{font-size:clamp(1.15rem,3vw,1.55rem);line-height:1.8;color:#f5eafa;margin:0}
+.message-card .signature{font:italic 17px Arial;color:#ffabc9;margin-top:25px}
+.cake-section{background:linear-gradient(180deg,#100b25,#1b1038,#100b25)}
+.cake{font-size:105px;display:block;margin:10px auto 18px;filter:drop-shadow(0 12px 24px #ff77a855)}
+.candle-btn{background:#ffffff12;border:1px solid #ffffff35;color:#ffe5f0;padding:13px 22px;border-radius:30px;font:14px Arial}
+.wish{font:italic 20px/1.6 Georgia;color:#ffd5e5;min-height:65px;margin:22px auto 0;max-width:550px}
+.memories{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;max-width:720px;margin:auto}
+.memory{width:145px;height:145px;border-radius:22px;background:linear-gradient(145deg,#ff8cb8,#805ee9);display:grid;place-items:center;font-size:48px;box-shadow:0 12px 30px #0003;transform:rotate(var(--r));transition:.3s}
+.memory:hover{transform:rotate(0) translateY(-8px)}
+.memory:nth-child(2){background:linear-gradient(145deg,#8b7cff,#e88fca)}.memory:nth-child(3){background:linear-gradient(145deg,#ffb46d,#ff6e9d)}.memory:nth-child(4){background:linear-gradient(145deg,#65c9d9,#9b7cff)}
+.final{background:radial-gradient(ellipse at center,#4b286d,#100b25 70%);padding-bottom:110px}
+.final h2{font-size:clamp(2.4rem,8vw,5rem);margin:0 0 18px;color:#ffd9e8}
+.final p{font:15px/1.8 Arial;color:#e2d4f1;max-width:560px;margin:0 auto 28px}
+footer{text-align:center;padding:20px;color:#9d8bb4;font:11px Arial;letter-spacing:1px;background:#100b25}
+.float{position:fixed;z-index:5;pointer-events:none;animation:rise 5s linear forwards;font-size:22px}
+@keyframes rise{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.confetti{position:fixed;z-index:10;top:-15px;width:8px;height:13px;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.hidden{display:none}
+@media(max-width:480px){section{padding:65px 17px}.memory{width:125px;height:125px}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+ <div class="stars"></div>
+ <div class="hero-inner">
+  <div class="eyebrow">A little something made with love</div>
+  <span class="gift" aria-label="gift">🎁</span>
+  <h1>Happy<br>Birthday!</h1>
+  <p class="sub">Today is all about you. So take a deep breath, make a beautiful wish, and get ready for a little magic. ✨</p>
+  <button class="primary" onclick="openSurprise()">Open your surprise ✨</button>
+  <div class="hint">Psst… tap the button. The magic is waiting.</div>
+ </div>
+</header>
+<main id="surprise" class="hidden">
+ <section>
+  <div class="eyebrow">A message from the heart</div>
+  <h2 class="section-title">You deserve all the happiness</h2>
+  <p class="section-sub">Some people make ordinary days feel special just by being themselves. Today, we celebrate one of those people.</p>
+  <div class="message-card">
+   <p>May your life always be filled with reasons to smile, people who genuinely care, dreams that come true, and moments you wish could last forever. Never stop being your wonderful self. The world is brighter with you in it. 💗</p>
+   <div class="signature">With lots of love & good wishes ✨</div>
+  </div>
+ </section>
+ <section class="cake-section">
+  <div class="eyebrow">Make a wish</div>
+  <h2 class="section-title">One special birthday wish 🎂</h2>
+  <span class="cake" id="cake">🎂</span>
+  <button class="candle-btn" id="candle" onclick="blowCandles()">Blow out the candles 🕯️</button>
+  <p class="wish" id="wish">Close your eyes, think of your biggest dream, and tap the button…</p>
+ </section>
+ <section>
+  <div class="eyebrow">Little moments, big smiles</div>
+  <h2 class="section-title">A celebration of you</h2>
+  <p class="section-sub">Here’s to silly laughter, unforgettable adventures, unexpected blessings, and a thousand new memories.</p>
+  <div class="memories">
+   <div class="memory" style="--r:-5deg">🥳</div><div class="memory" style="--r:4deg">💖</div><div class="memory" style="--r:-3deg">🌈</div><div class="memory" style="--r:5deg">✨</div>
+  </div>
+ </section>
+ <section class="final">
+  <div class="eyebrow">And one last thing…</div>
+  <h2>Keep shining! 🌟</h2>
+  <p>May this new chapter be softer, happier, crazier in the best way, and full of beautiful surprises. You deserve more than words can say.</p>
+  <button class="primary" onclick="celebrate()">One more surprise! 🎉</button>
+  <p id="last" class="wish"></p>
+ </section>
+</main>
+<footer>MADE WITH 💗 · A LITTLE BIRTHDAY MAGIC</footer>
+<script>
+function openSurprise(){
+ document.getElementById('surprise').classList.remove('hidden');
+ document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+ celebrate();
+}
+function confetti(){
+ const colors=['#ff7eae','#ffd166','#a78bfa','#7de2d1','#ffffff'];
+ for(let i=0;i<95;i++){
+  const el=document.createElement('i');el.className='confetti';
+  el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];
+  el.style.animationDelay=Math.random()*1.1+'s';el.style.animationDuration=(2.5+Math.random()*2)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),5000);
+ }
+}
+function floatHearts(){
+ const symbols=['💖','✨','🎈','💜','🌸','⭐'];
+ for(let i=0;i<18;i++){
+  const el=document.createElement('span');el.className='float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';el.style.bottom='-30px';el.style.animationDelay=Math.random()*1.2+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
+ }
+}
+function celebrate(){confetti();floatHearts();}
+function blowCandles(){
+ document.getElementById('cake').textContent='🍰';
+ document.getElementById('candle').textContent='Wish sent into the universe 💫';
+ document.getElementById('candle').disabled=true;
+ document.getElementById('wish').textContent='May your wish find its way to you. Keep believing, keep smiling — your beautiful days are ahead! 💗';
+ celebrate();
+}
+</script>
+</body>
+</html>
